@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaf · Settings</title>
+<link rel="stylesheet" href="ui.css">
+<main><header>LEAF / SETTINGS <a href="dashboard.html">← Wordbook</a></header>
+<h1>Reading preferences</h1><section>
+<label>Save sentence and site with new bookmarks<input id="capture" type="checkbox"></label>
+<p>Saved entries stay in this browser unless you export them. When available, Leaf saves the translation shown at the time of bookmarking.</p>
+<label>Appearance<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Translate into<select id="lang"></select></label>
+<p>Malayalam includes an offline word dictionary. “Dictionary alternatives” may include other senses of the word. Enable online translation to translate the selected English definition via MyMemory. Free limits apply. The source sentence stays on this device. Select Off to pause translation.</p>
+<p><a href="olam/NOTICE.txt" target="_blank">Olam Malayalam dictionary attribution</a> · <a href="olam/ODbL.txt" target="_blank">ODbL license</a></p><button id="translate">Enable online translation</button>
+<label>English voice<select id="voice"></select></label>
+<p>Automatic selection looks for a known female voice. You can choose and preview an installed voice instead. Online voices may send the word to a speech service.</p>
+<button id="test">▶ Test voice</button>
+<p id="status" role="status"></p></section>
+<details><summary>Back up or restore words</summary>
+<p>Backups include saved sentences, website names and translations. Keep your file private. Import keeps existing entries.</p>
+<button id="export">Export JSON</button> <button id="import">Import JSON</button><input type="file" accept=".json" hidden id="file"><p id="transfer" role="status"></p></details></main>
+<script src="shared.js"></script><script src="backup.js"></script><script src="settings.js"></script><script src="transfer.js"></script></html>

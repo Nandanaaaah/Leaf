@@ -1,0 +1,14 @@
+Olam English-Malayalam dictionary data
+Source: https://olam.in/p/open/enml
+Original download: https://olam.in/files/enml.tar.gz
+Retrieved 22 December 2026.
+License: Open Data Commons Open Database License (ODbL) 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The JSON files in this directory are a derivative database of the Olam
+dataset. Changes: normalized to lowercase, restricted to single English
+word forms with Malayalam text, deduplicated, mapped part-of-speech tags,
+and partitioned by initial letter. This derivative database is released
+under the same ODbL 1.0 license. The separate English WordNet dictionary
+retains its own license. These entries are dictionary alternatives, not
+verified translations of individual English WordNet senses.

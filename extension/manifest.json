@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Leaf \u00b7 Hover Dictionary",
+  "version": "3.4.0",
+  "description": "Hover over English words for one suggested meaning, pronunciation and optional translation.",
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "shared.js",
+        "reader.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "optional_host_permissions": [
+    "https://api.mymemory.translated.net/*"
+  ],
+  "options_page": "settings.html"
+}
