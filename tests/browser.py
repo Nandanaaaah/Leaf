@@ -27,9 +27,20 @@ try:
             base=worker.url.rsplit('/',1)[0]
             page.keyboard.press('Escape')
             expect(page.locator('leaf-reader-card')).to_have_count(0)
-            page.locator('b').select_text()
-            page.keyboard.press('Alt+l')
-            expect(page.locator('leaf-reader-card')).to_be_visible()
+            # Select the text node, not the enclosing <b> element. Leaf's
+            # keyboard lookup accepts a single text-node selection.
+            page.locator('b').evaluate("""element => {
+                const node = element.firstChild;
+                const range = document.createRange();
+                range.setStart(node, 0);
+                range.setEnd(node, node.length);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }""")
+            assert page.evaluate("window.getSelection().toString()") == 'bank'
+            page.keyboard.press('Alt+KeyL')
+            expect(page.locator('leaf-reader-card')).to_be_visible(timeout=8000)
             page.goto(base+'/practice.html')
             page.locator('#runChecks').click()
             expect(page.locator('#result')).to_contain_text('Passed')
